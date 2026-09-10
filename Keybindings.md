@@ -61,15 +61,18 @@ when the machine actually has a backlight.
 
 | Keys | Action |
 |---|---|
-| `Super` `1`…`0` | Switch to workspace 1–10 |
-| `Super` `Shift` `1`…`0` | Move window to workspace (silently) |
+| `Super` `1`…`0` | Switch to workspace 1–10; to the focused display's local space when per-monitor mode is enabled |
+| `Super` `Shift` `1`…`0` | Move window to workspace (silently); to the focused display's local space in per-monitor mode |
 | `Super` `Tab` | Previous workspace (tracked from the `workspace.active` event, so it follows bar clicks too) |
-| `Super` `Ctrl` `←` / `→` | Previous / next existing workspace |
-| `Super` `Ctrl` `Tab` | Next existing workspace |
-| `Super` + scroll | Previous / next workspace |
+| `Super` `Ctrl` `←` / `→` | Previous / next existing workspace; previous / next local space in per-monitor mode |
+| `Super` `Ctrl` `Tab` | Next existing workspace; next local space in per-monitor mode |
+| `Super` + scroll | Previous / next workspace; previous / next local space in per-monitor mode |
 | `Super` `S` | Toggle scratchpad |
 | `Super` `Shift` `S` | Move window to scratchpad |
 | `Super` `Shift` `,` / `.` | Move workspace to previous / next monitor |
+
+See [[Per-monitor workspaces]] for enabling the mode and how its display-local
+mapping works.
 
 ## Screenshots and picking
 

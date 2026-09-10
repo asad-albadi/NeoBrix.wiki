@@ -8,4 +8,5 @@
 - [[Reference]]
 - [[Hyprland-Lua|Hyprland Lua]]
 - [[Keybindings]]
+- [[Per-Monitor-Workspaces|Per-monitor workspaces]]
 - [[Design-Decisions|Design decisions]]

@@ -30,8 +30,8 @@ curl -fsSL https://raw.githubusercontent.com/asad-albadi/NeoBrix/main/install/bo
 
 - Complete Quickshell desktop: bar, launcher, workspace previews, calendar,
   clipboard, session controls, notifications, media and level OSDs
-- Unified control center for system resources, connectivity, displays and local
-  Codex, Claude Code and Cursor account usage
+- Unified control center for system resources, connectivity, displays, optional
+  per-monitor workspaces, and local Codex, Claude Code and Cursor account usage
 - Two live palettes — `dawn` and `dusk` — with generated wallpapers and themes
 - Hyprland workflow with scratchpad, window/workspace controls, lock, idle and
   suspend integration
@@ -612,9 +612,29 @@ personal usage API. Its card therefore links to Cursor's usage dashboard instead
 of scraping a private endpoint or inventing a percentage. The local activity
 below it counts sessions observed in Cursor's AI tracking database.
 
+Selecting a provider also opens its local session history, newest first. Each row
+uses a readable request label when available rather than exposing only a file
+path, and can resume that Codex, Claude Code or Cursor session in a terminal.
+
 Opening the tab refreshes it; the button does the same on demand. A failed network
 probe leaves local activity and account status visible and labels the missing
 limits rather than throwing away the last useful facts.
+
+### Per-monitor workspaces
+
+The control centre's **Other** tab contains the optional **Per-monitor
+workspaces** setting. It gives every physical display a separate local set of 3,
+5 or 10 spaces, while retaining global Hyprland IDs under the hood. The mapping
+is persisted privately by display identity, and the workspace bar plus workspace
+keys follow the focused display. See [[Per-monitor workspaces]] for setup and
+the exact controls.
+
+### Lock screen hardware card
+
+The lock screen sizes its hardware/status card to the information that is
+actually available. Battery information appears only on machines with a laptop
+battery; desktops do not get an empty battery card. CPU, RAM and integrated-GPU
+details wrap without truncating the RAM value or overflowing the card.
 
 ### Idle and power
 
