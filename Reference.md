@@ -595,6 +595,11 @@ cannot be switched off.
 ### AI accounts
 
 The control centre's **AI** tab puts Codex, Claude Code and Cursor in one place.
+The **SHOW** buttons independently toggle each provider's card. Any combination
+is supported, including hiding all three; the buttons remain available to restore
+them. Visible cards share the available width, and preferences survive shell
+restarts. These are display preferences; account collection and credentials are
+unaffected.
 It shows vendor-reported quota windows where the provider exposes them, alongside
 activity calculated from this machine's local session history. Those are kept
 visibly separate: a local token count is not presented as a billing meter.
