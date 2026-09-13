@@ -594,12 +594,20 @@ cannot be switched off.
 
 ### AI accounts
 
-The control centre's **AI** tab puts Codex, Claude Code and Cursor in one place.
+The control centre's **AI** tab puts Codex, Claude Code, Cursor and Antigravity CLI in one place.
 The **SHOW** buttons independently toggle each provider's card. Any combination
-is supported, including hiding all three; the buttons remain available to restore
+is supported, including hiding all providers; the buttons remain available to restore
 them. Visible cards share the available width, and preferences survive shell
 restarts. These are display preferences; account collection and credentials are
-unaffected.
+unaffected. The card row scrolls horizontally when needed to keep all four readable.
+
+Antigravity uses the installed `agy` CLI's structured `/usage` output for quota
+groups, percentages used, exact reset times and countdowns. Local named sessions
+come from `~/.gemini/antigravity-cli/conversation_summaries.db`, opened read-only;
+resume launches `agy --conversation <id>`. Local activity shows sessions active
+today and in the last seven days. Subscription name, account identity and historical
+token totals are not exposed by these sources and are not inferred from Gemini CLI
+credentials. If quota retrieval fails, local sessions remain available.
 It shows vendor-reported quota windows where the provider exposes them, alongside
 activity calculated from this machine's local session history. Those are kept
 visibly separate: a local token count is not presented as a billing meter.
