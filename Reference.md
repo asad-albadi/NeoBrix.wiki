@@ -39,7 +39,7 @@ curl -fsSL https://raw.githubusercontent.com/asad-albadi/NeoBrix/main/install/bo
 
 **Themed applications:** Quickshell, Hyprland, hyprlock, ReGreet, GTK 3/4,
 Qt 5/6, KDE apps, Kitty, Fish, Fastfetch, btop, Zen Browser, Dark Reader,
-Cursor, VS Code, Zed, Herdr TUI and Herdr desktop.
+Cursor, VS Code, Zed, Herdr TUI, Herdr desktop and ChatGPT desktop.
 
 Or read it first, which is the better habit with any `curl | bash`:
 
@@ -317,6 +317,18 @@ are preserved. `HERDR_APP_HOME` selects a non-default GUI config directory.
 After installing Herdr, run `neobrix-theme current` once to generate its themes.
 Normal Dawn/Dusk switches update it automatically. Herdr remains optional;
 NeoBrix does not install it or create its config when it is absent.
+
+OpenAI's ChatGPT desktop app also follows Dawn/Dusk. `neobrix-generate-chatgpt`
+uses the app's bundled configuration backend to update only the native
+appearance keys under `[desktop]` in `~/.codex/config.toml` (or `$CODEX_HOME/config.toml`).
+Both custom palettes are stored and appearance is set to **System**. TOML
+comments, agent settings, fonts, contrast, opacity and other desktop preferences
+are preserved.
+
+Run `neobrix-theme current` after installing the desktop app. An already-running
+window caches its custom palettes, so **reopen it once** after the initial
+configuration. Later Dawn/Dusk mode switches follow the desktop live. Changing the palette
+colors themselves also requires reopening the app to reload those custom colors.
 
 Syntax colours in the editor theme come from the palette's ANSI ramp rather than
 its accents — the accents are pastels meant to be card fills with dark text on
@@ -828,6 +840,7 @@ Full list: [[Keybindings]]. The essentials:
 | `neobrix-generate-zed [dawn\|dusk]` | write Zed's dawn and dusk themes and point Zed at them |
 | `neobrix-generate-herdr [dawn\|dusk]` | generate and apply the installed Herdr TUI and/or desktop GUI themes |
 | `neobrix-generate-herdr-app [dawn\|dusk]` | generate Dawn/Dusk GUI and embedded-terminal palettes and apply the matching appearance live |
+| `neobrix-generate-chatgpt [dawn\|dusk]` | configure native ChatGPT desktop palettes and System appearance through its bundled config backend |
 | `neobrix-idle dark\|light\|suspend` | the idle steps hypridle calls; `suspend` refuses unless on battery |
 | `neobrix-idle inhibit on\|off\|toggle\|status` | keep awake: hold a logind lock so nothing dims, locks or suspends |
 | `neobrix-power auto\|battery\|mains\|status` | match the power policy to the cable |
