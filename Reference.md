@@ -31,15 +31,18 @@ curl -fsSL https://raw.githubusercontent.com/asad-albadi/NeoBrix/main/install/bo
 - Complete Quickshell desktop: bar, launcher, workspace previews, calendar,
   clipboard, session controls, notifications, media and level OSDs
 - Unified control center for system resources, connectivity, displays, optional
-  per-monitor workspaces, and local Codex, Claude Code and Cursor account usage
+  per-monitor workspaces, and local Codex, Claude Code, Cursor and Antigravity CLI
+  account usage
 - Two live palettes — `dawn` and `dusk` — with generated wallpapers and themes
 - Hyprland workflow with scratchpad, window/workspace controls, lock, idle and
   suspend integration
+- Live keyboard-layout indicator in the top-right bar. Click it to select a layout
 - Styled `pacman` output and a NeoBrix package-update flow
 
 **Themed applications:** Quickshell, Hyprland, hyprlock, ReGreet, GTK 3/4,
-Qt 5/6, KDE apps, Kitty, Fish, Fastfetch, btop, Zen Browser, Dark Reader,
-Cursor, VS Code, Zed, Herdr TUI, Herdr desktop and ChatGPT desktop.
+Qt 5/6, KDE apps, Kitty, Alacritty, Fish, Fastfetch, btop, Zen Browser,
+Dark Reader, Cursor, VS Code, Zed, Obsidian, Herdr TUI, Herdr desktop,
+ChatGPT desktop and Steam.
 
 Or read it first, which is the better habit with any `curl | bash`:
 
@@ -304,6 +307,18 @@ the editor (Cursor / VS Code, as a real theme extension so both variants stay
 selectable from the editor's own picker) and Zen Browser (prefs plus
 userChrome/userContent in the profile).
 
+Obsidian themes are scoped to vaults. NeoBrix discovers vaults registered in
+`~/.config/obsidian/obsidian.json` and generates their
+`.obsidian/themes/NeoBrix` theme, including its preview thumbnail. Each palette
+switch refreshes the active stylesheet so Obsidian follows Dawn/Dusk live.
+After opening a new vault, run `neobrix-theme current` to include it.
+
+Steam uses the optional NeoBrix Millennium theme. Install Millennium, generate
+the palette with `neobrix-theme current`, then select **NeoBrix** in Steam's
+Millennium theme settings. With JavaScript injection enabled, visible windows
+refresh their colors every five seconds and when brought back into view.
+Setup instructions and client coverage are in the [Steam theme guide](https://github.com/asad-albadi/NeoBrix/blob/main/theming/steam/README.md).
+
 Herdr's desktop GUI and TUI use separate theme systems. NeoBrix's Herdr
 integration supports either installation: the GUI receives
 `~/.config/herdr-app/themes/neobrix-dawn.json` and `neobrix-dusk.json`, including
@@ -342,13 +357,9 @@ read their palette at startup and so follow on next launch. Those files are
 generated into `~/.config` rather than symlinked from this repo, because KDE apps
 write to `kdeglobals` themselves.
 
-Dark mode is a designed palette, not an inversion. `dusk` keeps the warm cast of
-the light theme (surfaces run brown-black rather than neutral grey), flips the
-outline to cream so the chunky borders stay the strongest line on screen, and
-desaturates the accents just enough to sit on a dark ground without glowing.
-`Theme.textOn()` exists precisely because the neutral accents swap luminance
-between the two palettes, so a fixed "text on accent" colour would vanish in one
-of them.
+`dusk` uses warm brown-black surfaces, cream text and near-black outlines,
+with peach, pistachio and lavender accents. `Theme.textOn()` chooses readable
+text for each accent based on its luminance.
 
 ### Login screen
 
@@ -838,6 +849,8 @@ Full list: [[Keybindings]]. The essentials:
 | `neobrix-theme dawn\|dusk\|current` | apply the palette to terminals, GTK, Qt and KDE |
 | `neobrix-generate-btop [dawn\|dusk]` | write btop's theme and point btop at it |
 | `neobrix-generate-zed [dawn\|dusk]` | write Zed's dawn and dusk themes and point Zed at them |
+| `neobrix-generate-obsidian-theme [dawn\|dusk]` | generate and select NeoBrix in registered Obsidian vaults |
+| `neobrix-generate-steam [dawn\|dusk]` | generate the optional NeoBrix Millennium theme for Steam |
 | `neobrix-generate-herdr [dawn\|dusk]` | generate and apply the installed Herdr TUI and/or desktop GUI themes |
 | `neobrix-generate-herdr-app [dawn\|dusk]` | generate Dawn/Dusk GUI and embedded-terminal palettes and apply the matching appearance live |
 | `neobrix-generate-chatgpt [dawn\|dusk]` | configure native ChatGPT desktop palettes and System appearance through its bundled config backend |
