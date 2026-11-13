@@ -39,7 +39,7 @@ curl -fsSL https://raw.githubusercontent.com/asad-albadi/NeoBrix/main/install/bo
 
 **Themed applications:** Quickshell, Hyprland, hyprlock, ReGreet, GTK 3/4,
 Qt 5/6, KDE apps, Kitty, Fish, Fastfetch, btop, Zen Browser, Dark Reader,
-Cursor, VS Code and Zed.
+Cursor, VS Code, Zed, Herdr TUI and Herdr desktop.
 
 Or read it first, which is the better habit with any `curl | bash`:
 
@@ -303,6 +303,20 @@ same palette into the terminals, GTK 3/4, qt5ct/qt6ct, kdeglobals, hyprlock and
 the editor (Cursor / VS Code, as a real theme extension so both variants stay
 selectable from the editor's own picker) and Zen Browser (prefs plus
 userChrome/userContent in the profile).
+
+Herdr's desktop GUI and TUI use separate theme systems. NeoBrix's Herdr
+integration supports either installation: the GUI receives
+`~/.config/herdr-app/themes/neobrix-dawn.json` and `neobrix-dusk.json`, including
+its panel colors and all 16 embedded-terminal ANSI colors. Each NeoBrix switch
+sets the GUI's matching appearance and native light/dark theme pair, then uses
+Herdr's theme-picker command to repaint the running layout. A closed GUI picks
+up the saved palette on its next launch; no restart or terminal-session reset
+is needed. Personal fonts, sounds, keybindings, layouts and other theme files
+are preserved. `HERDR_APP_HOME` selects a non-default GUI config directory.
+
+After installing Herdr, run `neobrix-theme current` once to generate its themes.
+Normal Dawn/Dusk switches update it automatically. Herdr remains optional;
+NeoBrix does not install it or create its config when it is absent.
 
 Syntax colours in the editor theme come from the palette's ANSI ramp rather than
 its accents — the accents are pastels meant to be card fills with dark text on
@@ -812,6 +826,8 @@ Full list: [[Keybindings]]. The essentials:
 | `neobrix-theme dawn\|dusk\|current` | apply the palette to terminals, GTK, Qt and KDE |
 | `neobrix-generate-btop [dawn\|dusk]` | write btop's theme and point btop at it |
 | `neobrix-generate-zed [dawn\|dusk]` | write Zed's dawn and dusk themes and point Zed at them |
+| `neobrix-generate-herdr [dawn\|dusk]` | generate and apply the installed Herdr TUI and/or desktop GUI themes |
+| `neobrix-generate-herdr-app [dawn\|dusk]` | generate Dawn/Dusk GUI and embedded-terminal palettes and apply the matching appearance live |
 | `neobrix-idle dark\|light\|suspend` | the idle steps hypridle calls; `suspend` refuses unless on battery |
 | `neobrix-idle inhibit on\|off\|toggle\|status` | keep awake: hold a logind lock so nothing dims, locks or suspends |
 | `neobrix-power auto\|battery\|mains\|status` | match the power policy to the cable |
