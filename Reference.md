@@ -179,8 +179,38 @@ install those two from the AUR yourself. See [Dependencies](#dependencies).
 
 ## Screenshots
 
-Every view below shows the original NeoBrix Dawn and Dusk colors. Network and account identifiers in
-the public captures are intentionally obscured.
+### Layout and palette gallery
+
+The feature branch preview shows the top bar and System tab in each preset.
+These captures use demo data and the built-in wallpapers.
+
+#### NeoBrix original
+
+| Dawn | Dusk |
+|:---:|:---:|
+| ![NeoBrix original Classic NeoBrix in Dawn](https://raw.githubusercontent.com/asad-albadi/NeoBrix/a339e1399bfc2add528474b9518594fc72ceae12/docs/screenshots/layouts/neobrix-dawn-classic.png) | ![NeoBrix original Classic NeoBrix in Dusk](https://raw.githubusercontent.com/asad-albadi/NeoBrix/a339e1399bfc2add528474b9518594fc72ceae12/docs/screenshots/layouts/neobrix-dusk-classic.png) |
+| **Classic NeoBrix** | **Classic NeoBrix** |
+| ![NeoBrix original Compact in Dawn](https://raw.githubusercontent.com/asad-albadi/NeoBrix/a339e1399bfc2add528474b9518594fc72ceae12/docs/screenshots/layouts/neobrix-dawn-compact.png) | ![NeoBrix original Compact in Dusk](https://raw.githubusercontent.com/asad-albadi/NeoBrix/a339e1399bfc2add528474b9518594fc72ceae12/docs/screenshots/layouts/neobrix-dusk-compact.png) |
+| **Compact** | **Compact** |
+| ![NeoBrix original Lean in Dawn](https://raw.githubusercontent.com/asad-albadi/NeoBrix/a339e1399bfc2add528474b9518594fc72ceae12/docs/screenshots/layouts/neobrix-dawn-lean.png) | ![NeoBrix original Lean in Dusk](https://raw.githubusercontent.com/asad-albadi/NeoBrix/a339e1399bfc2add528474b9518594fc72ceae12/docs/screenshots/layouts/neobrix-dusk-lean.png) |
+| **Lean** | **Lean** |
+
+#### LifeBinder
+
+| Dawn | Dusk |
+|:---:|:---:|
+| ![LifeBinder Classic NeoBrix in Dawn](https://raw.githubusercontent.com/asad-albadi/NeoBrix/a339e1399bfc2add528474b9518594fc72ceae12/docs/screenshots/layouts/lifebinder-dawn-classic.png) | ![LifeBinder Classic NeoBrix in Dusk](https://raw.githubusercontent.com/asad-albadi/NeoBrix/a339e1399bfc2add528474b9518594fc72ceae12/docs/screenshots/layouts/lifebinder-dusk-classic.png) |
+| **Classic NeoBrix** | **Classic NeoBrix** |
+| ![LifeBinder Compact in Dawn](https://raw.githubusercontent.com/asad-albadi/NeoBrix/a339e1399bfc2add528474b9518594fc72ceae12/docs/screenshots/layouts/lifebinder-dawn-compact.png) | ![LifeBinder Compact in Dusk](https://raw.githubusercontent.com/asad-albadi/NeoBrix/a339e1399bfc2add528474b9518594fc72ceae12/docs/screenshots/layouts/lifebinder-dusk-compact.png) |
+| **Compact** | **Compact** |
+| ![LifeBinder Lean in Dawn](https://raw.githubusercontent.com/asad-albadi/NeoBrix/a339e1399bfc2add528474b9518594fc72ceae12/docs/screenshots/layouts/lifebinder-dawn-lean.png) | ![LifeBinder Lean in Dusk](https://raw.githubusercontent.com/asad-albadi/NeoBrix/a339e1399bfc2add528474b9518594fc72ceae12/docs/screenshots/layouts/lifebinder-dusk-lean.png) |
+| **Lean** | **Lean** |
+
+
+### Classic feature gallery
+
+The feature gallery uses NeoBrix original in Dawn and Dusk. Network and account
+identifiers in the public captures are intentionally obscured.
 
 | Dawn | Dusk |
 |:---:|:---:|
@@ -297,7 +327,7 @@ Full details, the discovered Lua API, and how to debug a Lua config error:
 ### Desktop spacing presets
 
 Compact and Lean are available in the [feature branch preview](https://github.com/asad-albadi/NeoBrix/tree/feat/compact-layouts).
-The standard installer tracks `main`.
+The standard installer tracks `main`. See the [layout and palette gallery](#layout-and-palette-gallery).
 
 Open **Control Center → Other → Appearance → Layout**. **Classic NeoBrix** is
 the default. **Compact** and **Lean** tighten spacing, corner radii and shadows
