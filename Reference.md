@@ -33,7 +33,8 @@ curl -fsSL https://raw.githubusercontent.com/asad-albadi/NeoBrix/main/install/bo
 - Unified control center for system resources, connectivity, displays, optional
   per-monitor workspaces, and local Codex, Claude Code, Cursor and Antigravity CLI
   account usage
-- Two live palettes — `dawn` and `dusk` — with generated wallpapers and themes
+- NeoBrix and LifeBinder color families, each with `dawn` (light) and `dusk`
+  (dark), with matching wallpapers and application themes
 - Hyprland workflow with scratchpad, window/workspace controls, lock, idle and
   suspend integration
 - Live keyboard-layout indicator in the top-right bar. Click it to select a layout
@@ -141,8 +142,10 @@ The design language is deliberate:
 * interactive states you can see from across the room
 * chunky controls, sized to be hit rather than aimed at
 
-Two palettes ship: **Neobrix Light** (`dawn`) and **Neobrix Dark** (`dusk`).
-Neither is a naive inversion of the other — see [Theming](#theme-architecture).
+Choose **NeoBrix original** or **LifeBinder** in **Control Center → Other
+settings → Appearance**, then select **Light (Dawn)** or **Dark (Dusk)**.
+The family changes colors across the desktop and supported applications; shapes,
+fonts, spacing and behavior stay the same. NeoBrix original remains the default. See [Theming](#theme-architecture).
 
 ### Built with AI assistance
 
@@ -174,7 +177,7 @@ install those two from the AUR yourself. See [Dependencies](#dependencies).
 
 ## Screenshots
 
-Every view below is shown in both palettes. Network and account identifiers in
+Every view below shows the original NeoBrix Dawn and Dusk colors. Network and account identifiers in
 the public captures are intentionally obscured.
 
 | Dawn | Dusk |
@@ -291,18 +294,37 @@ Full details, the discovered Lua API, and how to debug a Lua config error:
 
 ### Theme architecture
 
-`Theme.qml` is the only place a colour or a pixel value is defined. Two palettes —
-**Neobrix Light** (`dawn`) and **Neobrix Dark** (`dusk`) — expose an identical
-set of roles, and every component reads flat aliases (`Theme.surface`,
-`Theme.primary`, `Theme.radiusMd`, `Theme.shadowSm`, `Theme.durFast`…). Switching
-mode re-colours the whole shell live; the choice is persisted under
-`$XDG_STATE_HOME/quickshell/…/theme-mode`.
+`Theme.qml` defines the shell's colors, metrics and motion. Two color families,
+**NeoBrix original** and **LifeBinder**, each provide **Dawn** (light) and **Dusk**
+(dark). Select them independently in **Control Center → Other settings →
+Appearance**. All four combinations use the same geometry, typography and
+behavior. Components read shared aliases (`Theme.surface`, `Theme.primary`,
+`Theme.radiusMd`, `Theme.shadowSm`, `Theme.durFast`…).
+
+The mode is saved under `$XDG_STATE_HOME/quickshell/…/theme-mode`; the family is
+saved in `$XDG_STATE_HOME/neobrix/theme-family` (`neobrix` or `lifebinder`).
+`XDG_STATE_HOME` defaults to `~/.local/state`. Missing or unknown saved families
+fall back to NeoBrix original. Application updates are serialized and rapid
+selections finish with the latest choice. Standalone generators read the saved
+family too; `neobrix-theme current` reapplies it. `neobrix-theme dawn lifebinder`
+applies a specific family to applications; use the control center to change
+both the shell and applications together.
+
+Hyprland's focused/inactive window borders, grouped-window colors and shadows
+follow the same selection. `neobrix-generate-hypr-theme` writes
+`$XDG_STATE_HOME/neobrix/hypr-colors.lua` and applies its color settings through
+Hyprland's live Lua API. The appearance module reads the same file on startup
+or configuration reload. Palette switches do not reload monitor settings,
+workspace rules, bindings or geometry.
+
+Built-in wallpapers follow the selected family and mode, keeping the arch or
+blocks design. Custom images remain selected; custom Dawn/Dusk pairs continue
+to follow the mode. The wallpaper picker hides the other family's built-ins.
 
 `Theme.textOn(accent)` returns a readable glyph colour for an arbitrary accent, so
 badges stay legible when the neutral accents invert between palettes.
 
-The mode is not shell-only: changing it runs **`neobrix-theme`**, which renders the
-same palette into the terminals, GTK 3/4, qt5ct/qt6ct, kdeglobals, hyprlock and
+Changing the family or mode runs **`neobrix-theme`**, which renders the same palette into the terminals, GTK 3/4, qt5ct/qt6ct, kdeglobals, hyprlock and
 the editor (Cursor / VS Code, as a real theme extension so both variants stay
 selectable from the editor's own picker) and Zen Browser (prefs plus
 userChrome/userContent in the profile).
@@ -344,6 +366,16 @@ Run `neobrix-theme current` after installing the desktop app. An already-running
 window caches its custom palettes, so **reopen it once** after the initial
 configuration. Later Dawn/Dusk mode switches follow the desktop live. Changing the palette
 colors themselves also requires reopening the app to reload those custom colors.
+
+Switching between **NeoBrix original** and **LifeBinder** rewrites the custom
+application palettes as well. Terminals, Obsidian and Herdr GUI use their
+existing live reload integrations. Zen's custom CSS and ChatGPT desktop's
+custom colors require reopening those apps after a family change. Qt/KDE apps
+read their colors at launch. Reimport the generated Dark Reader settings if
+you use that optional integration. NeoBrix does not close applications for you.
+ReGreet is system-owned: regenerate it separately with the existing greeter
+command and administrator access; the generator reads the invoking user's
+selected family.
 
 Syntax colours in the editor theme come from the palette's ANSI ramp rather than
 its accents — the accents are pastels meant to be card fills with dark text on
@@ -852,6 +884,7 @@ Full list: [[Keybindings]]. The essentials:
 | `neobrix-generate-obsidian-theme [dawn\|dusk]` | generate and select NeoBrix in registered Obsidian vaults |
 | `neobrix-generate-steam [dawn\|dusk]` | generate the optional NeoBrix Millennium theme for Steam |
 | `neobrix-generate-herdr [dawn\|dusk]` | generate and apply the installed Herdr TUI and/or desktop GUI themes |
+| `neobrix-generate-hypr-theme [dawn\|dusk]` | apply compositor border, group and shadow colors live and persist them for startup |
 | `neobrix-generate-herdr-app [dawn\|dusk]` | generate Dawn/Dusk GUI and embedded-terminal palettes and apply the matching appearance live |
 | `neobrix-generate-chatgpt [dawn\|dusk]` | configure native ChatGPT desktop palettes and System appearance through its bundled config backend |
 | `neobrix-idle dark\|light\|suspend` | the idle steps hypridle calls; `suspend` refuses unless on battery |
