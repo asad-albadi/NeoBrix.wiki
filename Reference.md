@@ -147,7 +147,7 @@ settings → Appearance**, then select **Light (Dawn)** or **Dark (Dusk)**.
 The family changes colors across the desktop and supported applications; shapes,
 fonts, spacing and behavior stay the same. NeoBrix original remains the default. See [Theming](#theme-architecture).
 
-See [Desktop spacing presets](#desktop-spacing-presets) for the optional layout preview.
+See [Desktop spacing presets](#desktop-spacing-presets) for the available spacing presets.
 
 ### Built with AI assistance
 
@@ -181,7 +181,7 @@ install those two from the AUR yourself. See [Dependencies](#dependencies).
 
 ### Layout and palette gallery
 
-The feature branch preview shows the top bar and System tab in each preset.
+These screenshots show the top bar and System tab in each preset.
 These captures use demo data and the built-in wallpapers.
 
 #### NeoBrix original
@@ -326,8 +326,7 @@ Full details, the discovered Lua API, and how to debug a Lua config error:
 
 ### Desktop spacing presets
 
-Compact and Lean are available in the [feature branch preview](https://github.com/asad-albadi/NeoBrix/tree/feat/compact-layouts).
-The standard installer tracks `main`. See the [layout and palette gallery](#layout-and-palette-gallery).
+See the [layout and palette gallery](#layout-and-palette-gallery) for all three presets in both color families.
 
 Open **Control Center → Other → Appearance → Layout**. **Classic NeoBrix** is
 the default. **Compact** and **Lean** tighten spacing, corner radii and shadows
