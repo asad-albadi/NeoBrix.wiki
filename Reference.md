@@ -147,6 +147,8 @@ settings → Appearance**, then select **Light (Dawn)** or **Dark (Dusk)**.
 The family changes colors across the desktop and supported applications; shapes,
 fonts, spacing and behavior stay the same. NeoBrix original remains the default. See [Theming](#theme-architecture).
 
+See [Desktop spacing presets](#desktop-spacing-presets) for the optional layout preview.
+
 ### Built with AI assistance
 
 Neobrix was implemented by an AI coding agent (Claude Code) working from written
@@ -291,6 +293,39 @@ brightness settings only exist when that hardware does, and panel shortcuts use
 
 Full details, the discovered Lua API, and how to debug a Lua config error:
 **[[Hyprland-Lua]]**.
+
+### Desktop spacing presets
+
+Compact and Lean are available in the [feature branch preview](https://github.com/asad-albadi/NeoBrix/tree/feat/compact-layouts).
+The standard installer tracks `main`.
+
+Open **Control Center → Other → Appearance → Layout**. **Classic NeoBrix** is
+the default. **Compact** and **Lean** tighten spacing, corner radii and shadows
+in two steps. The bar reserves 53 logical pixels in Classic, 41 in Compact
+and 36 in Lean.
+
+All three presets use the same labeled tabs and familiar System card positions.
+Identity and quick actions sit on the left, clock, levels and media in the
+middle, and specs and resources on the right. The preferred Control Center
+frame is **840 × 520** across every tab and preset. On narrow screens, Compact
+and Lean stack the same groups and scroll within the frame. Their bars shorten
+the active window title, hide the media pill and move excess tray or status
+items into an overflow menu as space runs short. Workspaces scroll
+horizontally when needed, keeping the active workspace visible.
+
+The preset applies live and is independent of the color family and Dawn/Dusk
+mode. Layout changes can resize tiled windows by changing the reserved bar
+space. Monitor and workspace assignments are preserved.
+
+The selection is stored as `classic`, `compact` or `lean` in
+`$XDG_STATE_HOME/neobrix/layout`, normally `~/.local/state/neobrix/layout`.
+Missing or invalid values use Classic. To inspect or change the selection from
+a terminal, run:
+
+```sh
+qs -c neobrix ipc call layout get
+qs -c neobrix ipc call layout set compact
+```
 
 ### Theme architecture
 
