@@ -43,7 +43,7 @@ curl -fsSL https://raw.githubusercontent.com/asad-albadi/NeoBrix/main/install/bo
 **Themed applications:** Quickshell, Hyprland, hyprlock, ReGreet, GTK 3/4,
 Qt 5/6, KDE apps, Kitty, Alacritty, Fish, Fastfetch, btop, Zen Browser,
 Dark Reader, Cursor, VS Code, Zed, Obsidian, Herdr TUI, Herdr desktop,
-ChatGPT desktop and Steam.
+ChatGPT desktop, ZapFast and Steam.
 
 Or read it first, which is the better habit with any `curl | bash`:
 
@@ -449,7 +449,7 @@ configuration. Later Dawn/Dusk mode switches follow the desktop live. Changing t
 colors themselves also requires reopening the app to reload those custom colors.
 
 Switching between **NeoBrix original** and **LifeBinder** rewrites the custom
-application palettes as well. Terminals, Obsidian and Herdr GUI use their
+application palettes as well. Terminals, Obsidian, ZapFast and Herdr GUI use their
 existing live reload integrations. Zen's custom CSS and ChatGPT desktop's
 custom colors require reopening those apps after a family change. Qt/KDE apps
 read their colors at launch. Reimport the generated Dark Reader settings if
@@ -473,6 +473,17 @@ write to `kdeglobals` themselves.
 `dusk` uses warm brown-black surfaces, cream text and near-black outlines,
 with peach, pistachio and lavender accents. `Theme.textOn()` chooses readable
 text for each accent based on its luminance.
+
+#### ZapFast
+
+Open ZapFast once, then run `neobrix-theme current` and choose **NeoBrix**
+in ZapFast under **Settings → Appearance → Theme**. This is a one-time
+selection. ZapFast picks up later Dawn/Dusk and NeoBrix/LifeBinder changes
+while it is open.
+
+NeoBrix writes `NeoBrix.json` to the themes folder of an existing ZapFast
+profile. It supports both native Linux and Flatpak installs and preserves your
+other custom themes and settings. See the [ZapFast theme guide](https://zapfast.rocks/themes/).
 
 ### Login screen
 
@@ -968,6 +979,7 @@ Full list: [[Keybindings]]. The essentials:
 | `neobrix-generate-hypr-theme [dawn\|dusk]` | apply compositor border, group and shadow colors live and persist them for startup |
 | `neobrix-generate-herdr-app [dawn\|dusk]` | generate Dawn/Dusk GUI and embedded-terminal palettes and apply the matching appearance live |
 | `neobrix-generate-chatgpt [dawn\|dusk]` | configure native ChatGPT desktop palettes and System appearance through its bundled config backend |
+| `neobrix-generate-zapfast [dawn\|dusk]` | refresh the NeoBrix palette in existing ZapFast profiles |
 | `neobrix-idle dark\|light\|suspend` | the idle steps hypridle calls; `suspend` refuses unless on battery |
 | `neobrix-idle inhibit on\|off\|toggle\|status` | keep awake: hold a logind lock so nothing dims, locks or suspends |
 | `neobrix-power auto\|battery\|mains\|status` | match the power policy to the cable |
