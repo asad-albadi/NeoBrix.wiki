@@ -356,6 +356,27 @@ qs -c neobrix ipc call layout get
 qs -c neobrix ipc call layout set compact
 ```
 
+### Wallpapers
+
+Wadi, Courtyard, Switchyard, and Paper Stack are available on the
+[wallpaper feature branch](https://github.com/asad-albadi/NeoBrix/tree/feat/builtin-wallpapers).
+
+The built-in set includes **Skyline**, **Blocks**, **Wadi**, **Courtyard**,
+**Switchyard**, and **Paper Stack**. Each design has Dawn and Dusk versions in
+both NeoBrix original and LifeBinder. Changing the palette or mode keeps the
+selected built-in design and switches to its matching image.
+
+Choose **Wallpaper** under **Control Center → System → Quick Actions** to
+cycle. Use `neobrix-wallpaper list` to see the current palette's designs and
+any custom wallpapers. Use `neobrix-wallpaper apply /path/to/wallpaper.png` to
+select a specific file. The feature branch installer fills in missing built-ins and preserves
+existing wallpapers. With that version installed, you can also add missing
+built-ins manually:
+
+```sh
+neobrix-generate-wallpapers "${XDG_DATA_HOME:-$HOME/.local/share}/neobrix/wallpapers" 2560x1440 all --missing
+```
+
 ### Theme architecture
 
 `Theme.qml` defines the shell's colors, metrics and motion. Two color families,
@@ -941,7 +962,7 @@ Full list: [[Keybindings]]. The essentials:
 | `neobrix greeter status\|enable\|disable` | login screen: inspect, activate (asks first), or restore the display manager it replaced |
 | `neobrix-screenshot region\|screen\|window\|edit` | capture → file + clipboard + notification |
 | `neobrix-wallpaper apply\|next\|prev\|theme\|list\|generate` | wallpaper selection |
-| `neobrix-generate-wallpapers [dir] [WxH]` | regenerate the built-in set |
+| `neobrix-generate-wallpapers [dir] [WxH] [family] [--missing]` | generate the built-in set. The wallpaper feature branch adds `--missing` to preserve existing files |
 | `neobrix-theme dawn\|dusk\|current` | apply the palette to terminals, GTK, Qt and KDE |
 | `neobrix-generate-btop [dawn\|dusk]` | write btop's theme and point btop at it |
 | `neobrix-generate-zed [dawn\|dusk]` | write Zed's dawn and dusk themes and point Zed at them |
