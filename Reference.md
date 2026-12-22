@@ -43,7 +43,7 @@ curl -fsSL https://raw.githubusercontent.com/asad-albadi/NeoBrix/main/install/bo
 **Themed applications:** Quickshell, Hyprland, hyprlock, ReGreet, GTK 3/4,
 Qt 5/6, KDE apps, Kitty, Alacritty, Fish, Fastfetch, btop, Zen Browser,
 Dark Reader, Cursor, VS Code, Zed, Obsidian, Herdr TUI, Herdr desktop,
-ChatGPT desktop, ZapFast and Steam.
+ChatGPT desktop, ZapFast, MailCraft and Steam.
 
 Or read it first, which is the better habit with any `curl | bash`:
 
@@ -356,6 +356,12 @@ qs -c neobrix ipc call layout get
 qs -c neobrix ipc call layout set compact
 ```
 
+### Control Center profile image
+
+In **Control Center → System**, click the avatar to choose an image with
+the desktop file picker. NeoBrix saves a local copy. Right-click the avatar
+and choose **Use default initial** to restore the initial.
+
 ### Wallpapers
 
 The built-in set includes **Skyline**, **Blocks**, **Wadi**, **Courtyard**,
@@ -484,6 +490,16 @@ while it is open.
 NeoBrix writes `NeoBrix.json` to the themes folder of an existing ZapFast
 profile. It supports both native Linux and Flatpak installs and preserves your
 other custom themes and settings. See the [ZapFast theme guide](https://zapfast.rocks/themes/).
+
+#### MailCraft
+
+Open MailCraft 0.15 or later once on Linux, then run `neobrix-theme current`.
+MailCraft uses **System** appearance for live Dawn/Dusk changes. Its custom
+accent follows Original or LifeBinder when MailCraft next opens.
+
+If MailCraft is open when the NeoBrix accent changes, the latest accent is
+saved after MailCraft fully quits. A window closed to the tray is still running.
+NeoBrix updates the existing native or Flatpak UI preferences.
 
 ### Login screen
 
@@ -980,6 +996,7 @@ Full list: [[Keybindings]]. The essentials:
 | `neobrix-generate-herdr-app [dawn\|dusk]` | generate Dawn/Dusk GUI and embedded-terminal palettes and apply the matching appearance live |
 | `neobrix-generate-chatgpt [dawn\|dusk]` | configure native ChatGPT desktop palettes and System appearance through its bundled config backend |
 | `neobrix-generate-zapfast [dawn\|dusk]` | refresh the NeoBrix palette in existing ZapFast profiles |
+| `neobrix-generate-mailcraft [dawn\|dusk]` | set system appearance and synchronize the MailCraft accent |
 | `neobrix-idle dark\|light\|suspend` | the idle steps hypridle calls; `suspend` refuses unless on battery |
 | `neobrix-idle inhibit on\|off\|toggle\|status` | keep awake: hold a logind lock so nothing dims, locks or suspends |
 | `neobrix-power auto\|battery\|mains\|status` | match the power policy to the cable |
